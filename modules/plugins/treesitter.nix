@@ -50,17 +50,55 @@
 
     plugins.treesitter-textobjects = {
       enable = true;
-      settings.select = {
-        enable = true;
-        lookahead = true;
-        keymaps = {
-          "af" = "@function.outer";
-          "if" = "@function.inner";
-          "ac" = "@class.outer";
-          "ic" = "@class.inner";
+      settings = {
+        select = {
+          lookahead = true;
         };
       };
     };
+
+    keymaps = [
+      {
+        mode = [ "x" "o" ];
+        key = "af";
+        action.__raw = ''
+          function()
+            require("nvim-treesitter-textobjects.select").select_textobject("@function.outer", "textobjects")
+          end
+        '';
+        options.desc = "Select outer function";
+      }
+      {
+        mode = [ "x" "o" ];
+        key = "if";
+        action.__raw = ''
+          function()
+            require("nvim-treesitter-textobjects.select").select_textobject("@function.inner", "textobjects")
+          end
+        '';
+        options.desc = "Select inner function";
+      }
+      {
+        mode = [ "x" "o" ];
+        key = "ac";
+        action.__raw = ''
+          function()
+            require("nvim-treesitter-textobjects.select").select_textobject("@class.outer", "textobjects")
+          end
+        '';
+        options.desc = "Select outer class";
+      }
+      {
+        mode = [ "x" "o" ];
+        key = "ic";
+        action.__raw = ''
+          function()
+            require("nvim-treesitter-textobjects.select").select_textobject("@class.inner", "textobjects")
+          end
+        '';
+        options.desc = "Select inner class";
+      }
+    ];
 
   };
 }
